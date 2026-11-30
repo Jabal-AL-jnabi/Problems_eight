@@ -162,3 +162,31 @@ int totalDaysFromBeginningOfYear (short day , short month , short year )
     
     return total+day;
 }
+struct Stdate
+{
+ short day;
+ short month;
+ int year;
+
+};
+Stdate date (short day ,int year)
+{
+    Stdate date;
+
+    short daymonth=0;
+    short rimainDays=day;
+    short month=1;
+    date.year=year;
+
+    while(rimainDays>dayInMonth(year,month))
+    {
+
+        daymonth=dayInMonth(year,month);
+        rimainDays -= daymonth;
+        ++month;
+    }
+    date.month=month;
+    date.day=rimainDays;
+
+    return date;
+}
