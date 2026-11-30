@@ -8,26 +8,12 @@ short readDay()
     cin>>day;
     return day ;
 }
-short readmonth()
-{
-    short month;
-    cout<<"please enter month\n";
-    cin>>month;
-    return month;
-}
 short readyear()
 {
     short year;
     cout<<"please enter year\n";
     cin>>year;
     return year;
-}
-short readAddDay()
-{
-    short addDay;
-    cout<<"please enter day to add\n";
-    cin>>addDay;
-    return addDay ;
 }
 bool isleapYears (short year)
 {
@@ -62,37 +48,39 @@ struct Stdate
  short day;
  short month;
  int year;
-    
+
 };
 Stdate date (short day ,int year)
 {
     Stdate date;
-    
+
     short daymonth=0;
     short rimainDays=day;
     short month=1;
     date.year=year;
-    
-    while(rimainDays>dayInMonth(year,month));
+
+    while(rimainDays>dayInMonth(year,month))
     {
-       
+
         daymonth=dayInMonth(year,month);
         rimainDays -= daymonth;
         ++month;
     }
     date.month=month;
     date.day=rimainDays;
-    
+
     return date;
 }
 
 int main()
 {
    short day=readDay();
-   short month=readmonth();
    short year=readyear();
-   short AddDay=readAddDay();
+   Stdate dat=date(day,year);
+   cout<<dat.year<<"/"<<dat.month<<"/"<<dat.day;
    
+   
+
 
     return 0;
 }
