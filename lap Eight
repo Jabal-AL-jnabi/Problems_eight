@@ -190,3 +190,32 @@ Stdate date (short day ,int year)
 
     return date;
 }
+stdate readFullDate()
+{
+    stdate date;
+
+    date.day=readDay();
+    date.month=readMonth();
+    date.year=readYear();
+
+    return date;
+}
+stdate dateo (short AddDay,stdate dates)
+{
+    stdate date;
+    date.year=dates.year;
+    short month=1;
+    short rimendDay=dayFromBigainYear(dates.day,dates.month,dates.year)+AddDay;
+
+    while(rimendDay>dayInManth(month,dates.year))
+    {
+        rimendDay -= dayInManth(month,dates.year);
+        ++month;
+    }
+
+    date.month=month;
+    date.day=rimendDay;
+
+    return date;
+
+}
