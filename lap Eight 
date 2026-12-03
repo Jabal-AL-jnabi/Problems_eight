@@ -225,3 +225,19 @@ stdate dateAddDay (short AddDay,stdate dates)
     return date;
 
 }
+bool IsDate1ComeBeforeDate2(Stdate date1,Stdate date2)
+{
+    if(date2.year>date1.year)
+    {
+        return 1;
+    }
+    if(date2.month>date1.month)
+    {
+        return 1;
+    }
+    if(date2.day>date1.day)
+    {
+        return 1;
+    }
+    return 0;
+}
