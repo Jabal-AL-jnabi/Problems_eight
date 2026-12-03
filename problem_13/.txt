@@ -1,0 +1,68 @@
+#include<iostream>
+using namespace std;
+struct Stdate
+{
+ short day;
+ short month;
+ int year;
+
+};
+short readDay()
+{
+    short day;
+    cout<<"please enter day\n";
+    cin>>day;
+    return day;
+}
+short readMonth()
+{
+    short month;
+    cout<<"please enter month\n";
+    cin>>month;
+    return month;
+}
+short readYear()
+{
+    short year;
+    cout<<"please enter year\n";
+    cin>>year;
+    return year;
+}
+Stdate readFullDate()
+{
+    Stdate date;
+
+    date.day=readDay();
+    date.month=readMonth();
+    date.year=readYear();
+
+    return date;
+}
+bool IsDate1ComeBeforeDate2(Stdate date1,Stdate date2)
+{
+    if(date2.year>date1.year)
+    {
+        return 1;
+    }
+    if(date2.month>date1.month)
+    {
+        return 1;
+    }
+    if(date2.day>date1.day)
+    {
+        return 1;
+    }
+    return 0;
+}
+
+int main()
+{
+    Stdate date1=readFullDate();
+    Stdate date2=readFullDate();
+   
+   if(IsDate1ComeBeforeDate2(date1,date2))
+   cout << "\nYes, Date 1 is earlier than Date 2.";
+   else
+   cout << "\nNo, Date 1 is not less than Date 2.";
+    
+}
