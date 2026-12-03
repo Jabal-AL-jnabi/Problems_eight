@@ -1,0 +1,54 @@
+#include<iostream>
+using namespace std;
+struct Stdate
+{
+ short day;
+ short month;
+ int year;
+
+};
+short readDay()
+{
+    short day;
+    cout<<"please enter day\n";
+    cin>>day;
+    return day;
+}
+short readMonth()
+{
+    short month;
+    cout<<"please enter month\n";
+    cin>>month;
+    return month;
+}
+short readYear()
+{
+    short year;
+    cout<<"please enter year\n";
+    cin>>year;
+    return year;
+}
+Stdate readFullDate()
+{
+    Stdate date;
+
+    date.day=readDay();
+    date.month=readMonth();
+    date.year=readYear();
+
+    return date;
+}
+bool IsDate1EqualeDate2(Stdate date1,Stdate date2)
+{
+    return (date1.year==date2.year)? (date1.month==date2.month)? (date1.day==date2.day)? true :false : false : false;
+}
+int main()
+{
+    Stdate date1=readFullDate();
+    Stdate date2=readFullDate();
+   
+   if(IsDate1EqualeDate2(date1,date2))
+   cout << "\nYes, Date 1 is equal to Date 2.";
+   else
+   cout << "\nNo, Date 1 is NOT equal to Date 2.";
+}
