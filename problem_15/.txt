@@ -1,0 +1,85 @@
+#include<iostream>
+using namespace std;
+struct Stdate
+{
+ short day;
+ short month;
+ int year;
+
+};
+short readDay()
+{
+    short day;
+    cout<<"please enter day\n";
+    cin>>day;
+    return day;
+}
+short readMonth()
+{
+    short month;
+    cout<<"please enter month\n";
+    cin>>month;
+    return month;
+}
+short readYear()
+{
+    short year;
+    cout<<"please enter year\n";
+    cin>>year;
+    return year;
+}
+Stdate readFullDate()
+{
+    Stdate date;
+
+    date.day=readDay();
+    date.month=readMonth();
+    date.year=readYear();
+
+    return date;
+}
+bool isleapYears (short year)
+{
+    return (year%400==0||year%100!=0&&year%4==0);
+}
+short dayInMonth(short year,short month)
+{
+   if(month==2)
+   {
+       return (isleapYears(year))?29:28;
+   }
+   short month31Days[7]={1,3,5,7,8,10,12};
+   for(short i=0;i<7;++i)
+   {
+     if(month==month31Days[i]) 
+     return 31;
+   }
+   return 30;
+}
+bool LastDayInMonth(Stdate date)
+{
+ return(dayInMonth(date.year,date.month)==date.day)? true:false;
+}
+bool LastMonthInYear(Stdate date)
+{
+  return (date.month==12)? true:false; 
+}
+
+int main()
+{
+    Stdate date=readFullDate();
+
+    if (LastDayInMonth(date))
+    cout << "\nYes, Day is Last Day in Month.";
+    else
+    cout << "\nNo, Day is Not Last Day in Month.";
+
+    if (LastMonthInYear(date))
+    cout << "\nYes, Month is Last Month in Year.";
+    else
+    cout << "\nNo, Month is Not Last Month in Year.";
+
+    
+    return 0;
+   
+}
