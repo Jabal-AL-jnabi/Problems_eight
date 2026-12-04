@@ -245,3 +245,37 @@ bool IsDate1EqualeDate2(Stdate date1,Stdate date2)
 {
     return (date1.year==date2.year)? (date1.month==date2.month)? (date1.day==date2.day)? true :false : false : false;
 }
+bool LastDayInMonth(Stdate date)
+{
+ return(dayInMonth(date.year,date.month)==date.day)? true:false;
+}
+bool LastMonthInYear(Stdate date)
+{
+  return (date.month==12)? true:false; 
+}
+Stdate incrisDateByOneDay(Stdate date)
+{
+    if(LastDayInMonth(date))
+    {
+        if(LastMonthInYear(date))
+        {
+            date.day=1;
+            date.month=1;
+            date.year++;
+        }
+        else
+        {
+            date.day=1;
+            date.month++;
+        }
+    }
+    else
+    {
+        date.day++;
+    }
+    return date;
+}
+
+
+
+
