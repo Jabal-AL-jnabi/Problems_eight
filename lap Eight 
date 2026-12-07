@@ -170,9 +170,9 @@ int totalDaysFromBeginningOfYear (short day , short month , short year )
 }
 struct Stdate
 {
- short day;
- short month;
- int year;
+ short Day;
+ short Month;
+ int Year;
 
 };
 Stdate date (short day ,int year)
@@ -231,14 +231,15 @@ bool IsDate1ComeBeforeDate2(Stdate date1,Stdate date2)
     {
         return 1;
     }
-    if(date2.month>date1.month)
+    else if (date1.year==date2.year&&date2.month>date1.month)
     {
         return 1;
     }
-    if(date2.day>date1.day)
+    else if (date1.year == date2.year && date1.month == date2.month && date2.day > date1.day)
     {
         return 1;
     }
+    else
     return 0;
 }
 bool IsDate1EqualeDate2(Stdate date1,Stdate date2)
@@ -275,7 +276,6 @@ Stdate incrisDateByOneDay(Stdate date)
     }
     return date;
 }
-
 
 
 
