@@ -119,7 +119,10 @@ Stdate incrisOneMonth(Stdate date)
      newDate.year++;
     }
     else
-    newDate.month++;
+    {
+     newDate.month++;
+     newDate.day=dayInMonth(newDate.month,newDate.year);
+    }
     return newDate;
 }
 Stdate incrisXMonth (Stdate date,short addMonths)
