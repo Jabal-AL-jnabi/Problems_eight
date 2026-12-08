@@ -1,0 +1,234 @@
+#include <iostream>
+using namespace std;
+struct Stdate
+{
+ short day;
+ short month;
+ int year;
+
+};
+short readDay()
+{
+    short day;
+    cout<<"please enter day\n";
+    cin>>day;
+    return day;
+}
+short readMonth()
+{
+    short month;
+    cout<<"please enter month\n";
+    cin>>month;
+    return month;
+}
+short readYear()
+{
+    short year;
+    cout<<"please enter year\n";
+    cin>>year;
+    return year;
+}
+Stdate readFullDate()
+{
+    Stdate date;
+
+    date.day=readDay();
+    date.month=readMonth();
+    date.year=readYear();
+
+    return date;
+}
+bool isleapYears (short year)
+{
+    return (year%400==0||year%100!=0&&year%4==0);
+}
+short dayInMonth(short year,short month)
+{
+   if(month==2)
+   {
+       return (isleapYears(year))?29:28;
+   }
+   short month31Days[7]={1,3,5,7,8,10,12};
+   for(short i=0;i<7;++i)
+   {
+     if(month==month31Days[i]) 
+     return 31;
+   }
+   return 30;
+}
+bool LastDayInMonth(Stdate date)
+{
+ return(dayInMonth(date.year,date.month)==date.day)? true:false;
+}
+bool LastMonthInYear(Stdate date)
+{
+  return (date.month==12)? true:false; 
+}
+Stdate incrisDateByOneDay(Stdate date)
+{
+    if(LastDayInMonth(date))
+    {
+        if(LastMonthInYear(date))
+        {
+            date.day=1;
+            date.month=1;
+            date.year++;
+        }
+        else
+        {
+            date.day=1;
+            date.month++;
+        }
+    }
+    else
+    {
+        date.day++;
+    }
+    return date;
+}
+Stdate incrisXDay (Stdate date,short addDays)
+{
+    Stdate newDate=date;
+    for(int i=1;i<=addDays;++i)
+    {
+        newDate=incrisDateByOneDay(newDate);
+    }
+  return newDate;  
+}
+Stdate incrisOneMonth(Stdate date)
+{
+    Stdate newDate=date;
+    if(LastMonthInYear(date))
+    {
+     newDate.month=1;
+     newDate.year++;
+    }
+    else
+    newDate.month++;
+    return newDate;
+}
+Stdate incrisXMonth (Stdate date,short addmonths)
+{
+   Stdate newDate=date ;
+   for(int i=1;i<=addmonths;++i)
+   {
+      newDate=incrisOneMonth(newDate) ;
+   }
+   return newDate;
+}
+Stdate incrisOneYear(Stdate date)
+{
+    Stdate newDate=date;
+    newDate.year++;
+    return newDate;
+    
+}
+Stdate incrisXYear(Stdate date,int addYear)
+{
+  Stdate newDate=date;
+  for(int i=1;i<=addYear;++i)
+  {
+    newDate = incrisOneYear(newDate);
+  }
+  return newDate;
+}
+Stdate incrisFastXYear(Stdate date,int addYear)
+{
+  Stdate newDate=date;
+  
+  newDate.year += addYear;
+  
+  return newDate;
+}
+Stdate incrisOneDecade(Stdate date)
+{
+  Stdate newDate=date;
+  
+  newDate.year += 10;
+  
+  return newDate;
+}
+Stdate incrisXDecade(Stdate date,int addDecade)
+{
+    Stdate newDate=date;
+    for(int i=1;i<=addDecade;++i)
+    {
+       newDate=incrisOneDecade(newDate);
+    }
+    return newDate;
+}
+Stdate incrisFastXDecade(Stdate date,int addDecade)
+{
+    Stdate newDate=date;
+    newDate.year += 10*addDecade;
+    
+    return newDate;
+}
+Stdate incrisOneCentury(Stdate date)
+{
+  Stdate newDate=date;
+  
+  newDate.year += 100;
+  
+  return newDate;
+}
+Stdate incrisOneMillennium(Stdate date)
+{
+  Stdate newDate=date;
+  
+  newDate.year += 1000;
+  
+  return newDate;
+}
+
+
+int main()
+{
+  Stdate date= readFullDate();
+  
+  date=incrisXDay(date,10);
+  cout<<"Adding 10 days is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  date=incrisOneMonth(date); 
+  cout<<"Adding one month is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
+  date= incrisXMonth(date,10);
+  cout<<"Adding 10 month is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;   
+  date=incrisOneYear (date);
+  cout<<"Adding one year is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
+  date=incrisXYear (date,10);
+  cout<<"Adding 10 year is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
+  date=incrisFastXYear (date,10);
+  cout<<"Adding 10 year is (faster) :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
+  date=incrisOneDecade (date);
+  cout<<"Adding one Decade is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  date=incrisXDecade (date,10);
+  cout<<"Adding 10 Decade is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  date=incrisFastXDecade (date,10);
+  cout<<"Adding 10 Decade is (faster) :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  date=incrisOneCentury (date);
+  cout<<"Adding one century is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  date=incrisOneMillennium (date);
+  cout<<"Adding one Millennium is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
