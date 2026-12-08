@@ -95,6 +95,21 @@ Stdate incrisXDay (Stdate date,short addDays)
     }
   return newDate;  
 }
+Stdate incrisOneWeek(Stdate date)
+{
+    Stdate newDate=date;
+    newDate=incrisXDay(newDate,7);
+    return newDate;
+}
+Stdate incrisXWeeks(Stdate date,int addWeeks)
+{
+   Stdate newDate=date ;
+   for(int i=1;i<=addWeeks;++i)
+   {
+      newDate=incrisOneWeek(newDate) ;
+   }
+   return newDate;
+}
 Stdate incrisOneMonth(Stdate date)
 {
     Stdate newDate=date;
@@ -107,10 +122,10 @@ Stdate incrisOneMonth(Stdate date)
     newDate.month++;
     return newDate;
 }
-Stdate incrisXMonth (Stdate date,short addmonths)
+Stdate incrisXMonth (Stdate date,short addMonths)
 {
    Stdate newDate=date ;
-   for(int i=1;i<=addmonths;++i)
+   for(int i=1;i<=addMonths;++i)
    {
       newDate=incrisOneMonth(newDate) ;
    }
@@ -186,9 +201,18 @@ int main()
 {
   Stdate date= readFullDate();
   
+  date=incrisDateByOneDay(date);
+  cout<<"Adding one days is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;
   date=incrisXDay(date,10);
   cout<<"Adding 10 days is :"<<
   date.day<<"/"<<date.month<<"/"<<date.year<<endl;
+  date=incrisOneWeek(date); 
+  cout<<"Adding one week is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
+  date=incrisXWeeks(date,10); 
+  cout<<"Adding 10 week is :"<<
+  date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
   date=incrisOneMonth(date); 
   cout<<"Adding one month is :"<<
   date.day<<"/"<<date.month<<"/"<<date.year<<endl;  
