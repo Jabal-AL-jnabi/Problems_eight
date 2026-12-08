@@ -266,4 +266,117 @@ Stdate incrisDateByOneDay(Stdate date)
     return date;
 }
 
+Stdate incrisXDay (Stdate date,short addDays)
+{
+    Stdate newDate=date;
+    for(int i=1;i<=addDays;++i)
+    {
+        newDate=incrisDateByOneDay(newDate);
+    }
+  return newDate;  
+}
+Stdate incrisOneWeek(Stdate date)
+{
+    Stdate newDate=date;
+    newDate=incrisXDay(newDate,7);
+    return newDate;
+}
+Stdate incrisXWeeks(Stdate date,int addWeeks)
+{
+   Stdate newDate=date ;
+   for(int i=1;i<=addWeeks;++i)
+   {
+      newDate=incrisOneWeek(newDate) ;
+   }
+   return newDate;
+}
+Stdate incrisOneMonth(Stdate date)
+{
+    Stdate newDate=date;
+    if(LastMonthInYear(date))
+    {
+     newDate.month=1;
+     newDate.year++;
+    }
+    else
+    {
+     newDate.month++;
+     newDate.day=dayInMonth(newDate.month,newDate.year);
+    }
+    return newDate;
+}
+Stdate incrisXMonth (Stdate date,short addMonths)
+{
+   Stdate newDate=date ;
+   for(int i=1;i<=addMonths;++i)
+   {
+      newDate=incrisOneMonth(newDate) ;
+   }
+   return newDate;
+}
+Stdate incrisOneYear(Stdate date)
+{
+    Stdate newDate=date;
+    newDate.year++;
+    return newDate;
+    
+}
+Stdate incrisXYear(Stdate date,int addYear)
+{
+  Stdate newDate=date;
+  for(int i=1;i<=addYear;++i)
+  {
+    newDate = incrisOneYear(newDate);
+  }
+  return newDate;
+}
+Stdate incrisFastXYear(Stdate date,int addYear)
+{
+  Stdate newDate=date;
+  
+  newDate.year += addYear;
+  
+  return newDate;
+}
+Stdate incrisOneDecade(Stdate date)
+{
+  Stdate newDate=date;
+  
+  newDate.year += 10;
+  
+  return newDate;
+}
+Stdate incrisXDecade(Stdate date,int addDecade)
+{
+    Stdate newDate=date;
+    for(int i=1;i<=addDecade;++i)
+    {
+       newDate=incrisOneDecade(newDate);
+    }
+    return newDate;
+}
+Stdate incrisFastXDecade(Stdate date,int addDecade)
+{
+    Stdate newDate=date;
+    newDate.year += 10*addDecade;
+    
+    return newDate;
+}
+Stdate incrisOneCentury(Stdate date)
+{
+  Stdate newDate=date;
+  
+  newDate.year += 100;
+  
+  return newDate;
+}
+Stdate incrisOneMillennium(Stdate date)
+{
+  Stdate newDate=date;
+  
+  newDate.year += 1000;
+  
+  return newDate;
+}
+
 
