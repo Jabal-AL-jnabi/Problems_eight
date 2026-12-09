@@ -5,14 +5,14 @@ short readDay()
     cin>>day;
     return day;
 }
-short readmonth()
+short readMonth()
 {
     short month;
     cout<<"please enter month\n";
     cin>>month;
     return month;
 }
-short readyear()
+short readYear()
 {
     short year;
     cout<<"please enter year\n";
@@ -170,9 +170,9 @@ int totalDaysFromBeginningOfYear (short day , short month , short year )
 }
 struct Stdate
 {
- short Day;
- short Month;
- int Year;
+ short day;
+ short month;
+ int year;
 
 };
 Stdate date (short day ,int year)
@@ -196,9 +196,9 @@ Stdate date (short day ,int year)
 
     return date;
 }
-stdate readFullDate()
+Stdate readFullDate()
 {
-    stdate date;
+    Stdate date;
 
     date.day=readDay();
     date.month=readMonth();
@@ -265,7 +265,6 @@ Stdate incrisDateByOneDay(Stdate date)
     }
     return date;
 }
-
 Stdate incrisXDay (Stdate date,short addDays)
 {
     Stdate newDate=date;
@@ -319,7 +318,7 @@ Stdate incrisOneYear(Stdate date)
     Stdate newDate=date;
     newDate.year++;
     return newDate;
-    
+
 }
 Stdate incrisXYear(Stdate date,int addYear)
 {
@@ -333,17 +332,17 @@ Stdate incrisXYear(Stdate date,int addYear)
 Stdate incrisFastXYear(Stdate date,int addYear)
 {
   Stdate newDate=date;
-  
+
   newDate.year += addYear;
-  
+
   return newDate;
 }
 Stdate incrisOneDecade(Stdate date)
 {
   Stdate newDate=date;
-  
+
   newDate.year += 10;
-  
+
   return newDate;
 }
 Stdate incrisXDecade(Stdate date,int addDecade)
@@ -359,24 +358,27 @@ Stdate incrisFastXDecade(Stdate date,int addDecade)
 {
     Stdate newDate=date;
     newDate.year += 10*addDecade;
-    
+
     return newDate;
 }
 Stdate incrisOneCentury(Stdate date)
 {
   Stdate newDate=date;
-  
+
   newDate.year += 100;
-  
+
   return newDate;
 }
 Stdate incrisOneMillennium(Stdate date)
 {
   Stdate newDate=date;
-  
+
   newDate.year += 1000;
-  
+
   return newDate;
 }
+
+
+
 
 
