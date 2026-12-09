@@ -377,7 +377,124 @@ Stdate incrisOneMillennium(Stdate date)
 
   return newDate;
 }
-
+Stdate DecreaceOneDay (Stdate date)
+{
+   if(date.day==1)
+   {
+     if(date.month==1) 
+       {
+         date.day=31;
+         date.month=12;
+         date.year--;
+       }
+     else
+       {
+         date.month--;
+         date.day = dayInMonth(date.year,date.month);
+       }
+   }
+   else
+   date.day--;
+   
+   return date;
+}
+Stdate DecreaceXDay (Stdate date,short day)
+{
+  for(int i=1;i<=day;++i)
+  {
+      date=DecreaceOneDay(date);
+  }
+  return date;
+}
+Stdate DecreaceOneWeek (Stdate date)
+{
+  date = DecreaceXDay(date,7);
+ 
+   return date;
+}
+Stdate DecreaceXWeek (Stdate date,short week)
+{
+  for(int i=1;i<=week;++i)
+  {
+      date=DecreaceOneWeek(date);
+  }
+  return date;
+}
+Stdate DecreaceOneMonth (Stdate date)
+{
+  if(date.month!=1)
+  {
+      date.month--;
+      if(date.day>dayInMonth(date.year,date.month))
+      {
+          date.day=dayInMonth(date.year,date.month);
+      }
+  }
+  else
+  {
+      date.day=31;
+      date.month=12;
+      date.year--;
+  }
+   return date;
+}
+Stdate DecreaceXMonth (Stdate date,short month)
+{
+  for(int i=1;i<=month;++i)
+  {
+      date=DecreaceOneMonth(date);
+  }
+  return date;
+}
+Stdate DecreaceOneYear (Stdate date)
+{
+    --date.year;
+    return date;
+}
+Stdate DecreaceXYear (Stdate date,short year)
+{
+  for(int i=1;i<=year;++i)
+  {
+      date=DecreaceOneYear(date);
+  }
+  return date;
+}
+Stdate DecreaceFastXYear (Stdate date,short year)
+{
+  date.year -= year;
+    
+  return date;
+}
+Stdate DecreaceOneDecade (Stdate date)
+{
+    date.year-=10;
+    return date;
+}
+Stdate DecreaceXDecade (Stdate date,short Decade)
+{
+  for(int i=1;i<=Decade;++i)
+  {
+      date=DecreaceOneDecade(date);
+  }
+  return date;
+}
+Stdate DecreaceFastXDecade (Stdate date,short Decade)
+{
+  
+  date.year -= 10*Decade;
+  
+  return date;
+}
+Stdate DecreaceOneCentury (Stdate date)
+{
+    date.year-=100;
+    return date;
+}
+Stdate DecreaceOneMillennium (Stdate date)
+{
+    date.year-=1000;
+    return date;
+}
 
 
 
