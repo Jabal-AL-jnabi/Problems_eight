@@ -1,0 +1,231 @@
+#include <iostream>
+using namespace std;
+struct Stdate
+{
+ short day;
+ short month;
+ int year;
+
+};
+short readDay()
+{
+    short day;
+    cout<<"please enter day\n";
+    cin>>day;
+    return day;
+}
+short readMonth()
+{
+    short month;
+    cout<<"please enter month\n";
+    cin>>month;
+    return month;
+}
+short readYear()
+{
+    short year;
+    cout<<"please enter year\n";
+    cin>>year;
+    return year;
+}
+Stdate readFullDate()
+{
+    Stdate date;
+
+    date.day=readDay();
+    date.month=readMonth();
+    date.year=readYear();
+
+    return date;
+}
+bool isleapYears (short year)
+{
+    return (year%400==0||year%100!=0&&year%4==0);
+}
+short dayInMonth(short year,short month)
+{
+   if(month==2)
+   {
+       return (isleapYears(year))?29:28;
+   }
+   short month31Days[7]={1,3,5,7,8,10,12};
+   for(short i=0;i<7;++i)
+   {
+     if(month==month31Days[i]) 
+     return 31;
+   }
+   return 30;
+}
+Stdate DecreaceOneDay (Stdate date)
+{
+   if(date.day==1)
+   {
+     if(date.month==1) 
+       {
+         date.day=31;
+         date.month=12;
+         date.year--;
+       }
+     else
+       {
+         date.month--;
+         date.day = dayInMonth(date.year,date.month);
+       }
+   }
+   else
+   date.day--;
+   
+   return date;
+}
+Stdate DecreaceXDay (Stdate date,short day)
+{
+  for(int i=1;i<=day;++i)
+  {
+      date=DecreaceOneDay(date);
+  }
+  return date;
+}
+Stdate DecreaceOneWeek (Stdate date)
+{
+  date = DecreaceXDay(date,7);
+ 
+   return date;
+}
+Stdate DecreaceXWeek (Stdate date,short week)
+{
+  for(int i=1;i<=week;++i)
+  {
+      date=DecreaceOneWeek(date);
+  }
+  return date;
+}
+Stdate DecreaceOneMonth (Stdate date)
+{
+  if(date.month!=1)
+  {
+      date.month--;
+      if(date.day>dayInMonth(date.year,date.month))
+      {
+          date.day=dayInMonth(date.year,date.month);
+      }
+  }
+  else
+  {
+      date.day=31;
+      date.month=12;
+      date.year--;
+  }
+   return date;
+}
+Stdate DecreaceXMonth (Stdate date,short month)
+{
+  for(int i=1;i<=month;++i)
+  {
+      date=DecreaceOneMonth(date);
+  }
+  return date;
+}
+Stdate DecreaceOneYear (Stdate date)
+{
+    --date.year;
+    return date;
+}
+Stdate DecreaceXYear (Stdate date,short year)
+{
+  for(int i=1;i<=year;++i)
+  {
+      date=DecreaceOneYear(date);
+  }
+  return date;
+}
+Stdate DecreaceFastXYear (Stdate date,short year)
+{
+  date.year -= year;
+    
+  return date;
+}
+Stdate DecreaceOneDecade (Stdate date)
+{
+    date.year-=10;
+    return date;
+}
+Stdate DecreaceXDecade (Stdate date,short Decade)
+{
+  for(int i=1;i<=Decade;++i)
+  {
+      date=DecreaceOneDecade(date);
+  }
+  return date;
+}
+Stdate DecreaceFastXDecade (Stdate date,short Decade)
+{
+  
+  date.year -= 10*Decade;
+  
+  return date;
+}
+Stdate DecreaceOneCentury (Stdate date)
+{
+    date.year-=100;
+    return date;
+}
+Stdate DecreaceOneMillennium (Stdate date)
+{
+    date.year-=1000;
+    return date;
+}
+
+
+
+
+int main()
+{
+  Stdate date=readFullDate() ;
+  
+  date=DecreaceOneDay(date);
+  cout<<"1-Decreace one day : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceXDay(date,10);
+  cout<<"2-Decreace 10 day : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl; 
+  date=DecreaceOneWeek(date);
+  cout<<"3-Decreace one week : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceXWeek(date,10);
+  cout<<"4-Decreace 10 week : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl; 
+  date=DecreaceOneMonth(date);
+  cout<<"5-Decreace one month : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceXMonth(date,10);
+  cout<<"6-Decreace 10 month : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;  
+  date=DecreaceOneYear(date);
+  cout<<"7-Decreace one Year : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceXYear(date,10);
+  cout<<"8-Decreace 10 Year : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;  
+  date=DecreaceFastXYear(date,10);
+  cout<<"9-Decreace 10 Year (faster) : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;  
+  date=DecreaceOneDecade(date);
+  cout<<"10-Decreace one Decade : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceXDecade(date,10);
+  cout<<"11-Decreace 10 Decade : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceFastXDecade(date,10);
+  cout<<"12-Decreace 10 Decade (faster) : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceOneCentury(date);
+  cout<<"13-Decreace one Century : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+  date=DecreaceOneMillennium(date);
+  cout<<"14-Decreace one Millennium : "<<date.day<<"/"<<
+  date.month<<"/"<<date.year<<endl;
+   
+    
+    
+    return 0;
+}
