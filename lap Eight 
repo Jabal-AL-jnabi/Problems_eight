@@ -527,4 +527,16 @@ short DayUntliEndOfYear(Stdate date)
     return days+DayUntliEndOfMonth(date);
 }
 
-
+short Calculatingvacationdays(Stdate date1,Stdate date2)
+{
+    short j;
+    while(IsDate1ComeBeforDate2(date1,date2))
+    {
+        if(IsBusinessDay(date1))
+        {
+            ++j;
+        }
+        date1=incrisDateByOneDay(date1);
+    }
+   return j; 
+}
