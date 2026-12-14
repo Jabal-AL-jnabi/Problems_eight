@@ -496,6 +496,35 @@ Stdate DecreaceOneMillennium (Stdate date)
     return date;
 }
 
-
+bool IsEndWeek (Stdate date)
+{
+    return (dayInMonth(date.year,date.month)-date.day<7);
+}
+bool IsWeekEnd (Stdate date)
+{
+   short order =orderDay(date.year,date.month,date.day) ;
+   return(order==5||order==6);
+}
+bool IsBusinessDay (Stdate date)
+{
+    return !IsWeekEnd(date);
+}
+short DayUntliEndOfWeek(Stdate date)
+{
+    return 6-orderDay(date.year,date.month,date.day);
+}
+short DayUntliEndOfMonth(Stdate date)
+{
+    return dayInMonth(date.year,date.month)-date.day;
+}
+short DayUntliEndOfYear(Stdate date)
+{
+    short days;
+    for(int i=date.month+1;i<=12;++i)
+    {
+        days += dayInMonth(date.year,i);
+    }
+    return days+DayUntliEndOfMonth(date);
+}
 
 
